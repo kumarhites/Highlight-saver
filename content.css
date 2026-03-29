@@ -1,0 +1,141 @@
+/* content.css — Styles for the in-page highlight bubble */
+
+#hs-bubble {
+  all: initial;
+  position: absolute;
+  z-index: 2147483647;
+  font-family: 'Georgia', serif;
+  pointer-events: auto;
+  animation: hs-fadeUp 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hs-fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#hs-bubble .hs-card {
+  background: #111010;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.55),
+    0 1px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+}
+
+#hs-bubble .hs-label {
+  color: #c8b89a;
+  font-size: 12px;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex: 1;
+}
+
+#hs-bubble .hs-colors {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+#hs-bubble .hs-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+  flex-shrink: 0;
+}
+
+#hs-bubble .hs-dot:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.18);
+}
+
+#hs-bubble .hs-dot.hs-selected {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2.5px rgba(255,255,255,0.35);
+}
+
+#hs-bubble .hs-save-btn {
+  all: unset;
+  cursor: pointer;
+  background: #e8a838;
+  color: #0f0f0f;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+  transition: background 0.14s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+#hs-bubble .hs-save-btn:hover {
+  background: #f0b845;
+  transform: translateY(-1px);
+}
+
+#hs-bubble .hs-save-btn:active {
+  transform: scale(0.97);
+}
+
+#hs-bubble .hs-dismiss {
+  all: unset;
+  cursor: pointer;
+  color: #555;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.12s;
+}
+
+#hs-bubble .hs-dismiss:hover {
+  color: #999;
+}
+
+/* Toast notification */
+#hs-toast {
+  all: initial;
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2147483647;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #0f0f0f;
+  background: #e8a838;
+  padding: 9px 16px;
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  animation: hs-toastIn 0.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes hs-toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hs-toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(10px); }
+}
